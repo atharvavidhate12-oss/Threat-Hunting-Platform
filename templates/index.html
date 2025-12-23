@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Host Risk Overview</h2>
+
+<table>
+    <tr>
+        <th>Host</th>
+        <th>Risk Score</th>
+        <th>Severity</th>
+        <th>Details</th>
+    </tr>
+
+    {% for host in hosts %}
+    <tr class="{{ host.severity | lower }}">
+        <td>{{ host.name }}</td>
+        <td>{{ host.score }}</td>
+        <td>{{ host.severity }}</td>
+        <td><a href="/host/{{ host.name }}">View</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Sigma Alerts</h2>
+<ul>
+{% for rule_id, score, event in sigma_alerts %}
+    <li>
+        <strong>{{ rule_id }}</strong> |
+        Host: {{ event.host }} |
+        Process: {{ event.process }}
+    </li>
+{% endfor %}
+</ul>
+
+<h2>IOC Matches</h2>
+<ul>
+{% for alert_type, event in ioc_alerts %}
+    <li>
+        {{ alert_type }} |
+        Host: {{ event.host }} |
+        IP: {{ event.ip }}
+    </li>
+{% endfor %}
+</ul>
+
+{% endblock %}

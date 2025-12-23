@@ -1,0 +1,4 @@
+{"timestamp":"2025-01-22T10:10:00","host":"PC-01","source":"auth","event_type":"failed_login","user":"admin","ip":"45.133.7.90"}
+{"timestamp":"2025-01-22T10:11:00","host":"PC-01","source":"auth","event_type":"failed_login","user":"admin","ip":"45.133.7.90"}
+{"timestamp":"2025-01-22T10:12:00","host":"PC-01","source":"windows","event_type":"process_creation","process":"powershell.exe","command_line":"powershell -enc aQBlAHgA","user":"Atharva","ip":"192.168.1.10"}
+{"timestamp":"2025-01-22T10:13:00","host":"PC-01","source":"windows","event_type":"network_connection","process":"powershell.exe","ip":"185.220.101.1"}

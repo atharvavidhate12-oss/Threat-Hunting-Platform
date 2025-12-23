@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Host: {{ host }}</h2>
+<p>Risk Score: <strong>{{ score }}</strong></p>
+<p>Severity: <strong>{{ severity }}</strong></p>
+
+<h3>Event Timeline</h3>
+<ul class="timeline">
+{% for e in timeline %}
+    <li>
+        <span>{{ e.timestamp }}</span> —
+        {{ e.event_type }} —
+        {{ e.process or "N/A" }}
+    </li>
+{% endfor %}
+</ul>
+
+<a href="/">⬅ Back to Dashboard</a>
+
+{% endblock %}

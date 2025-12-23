@@ -1,0 +1,17 @@
+{
+    "malicious_ips": [
+      "45.133.7.90",
+      "185.220.101.1"
+    ],
+    "malicious_domains": [
+      "badc2server.com"
+    ],
+    "malicious_hashes": [
+      "e99a18c428cb38d5f260853678922e03"
+    ],
+    "suspicious_processes": [
+      "powershell.exe",
+      "cmd.exe"
+    ]
+  }
+  

@@ -1,0 +1,21 @@
+- title: Suspicious PowerShell Execution
+  id: SIGMA-001
+  level: high
+  logsource: windows
+  detection:
+    process:
+      - powershell.exe
+    command_line_contains:
+      - "-enc"
+      - "Invoke-WebRequest"
+  score: 40
+
+- title: Multiple Failed Logins
+  id: SIGMA-002
+  level: medium
+  logsource: auth
+  detection:
+    event_type:
+      - failed_login
+  threshold: 5
+  score: 30
